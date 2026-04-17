@@ -15,6 +15,14 @@ def get_recommendations(product_id: int, top_n: int = 5):
     recommendations = get_similar_products1(product_id, top_n)
     return {"product_id": product_id, "recommendations": recommendations}
 
+from fastapi import FastAPI
+from recommender import Recommender
+
+recommender = Recommender()
+
+@app.get("/products")
+def get_products():
+    return recommender.df.to_dict(orient="records")
 
 app.add_middleware(
     CORSMiddleware,

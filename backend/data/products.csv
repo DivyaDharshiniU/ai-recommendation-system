@@ -1,4 +1,4 @@
-id,name,category,description
-1,iPhone 14,Mobile,Apple smartphone with A15 chip
-2,Samsung Galaxy S23,Mobile,Android flagship phone
-3,MacBook Air,Laptop,Lightweight Apple laptop
+id,name,category,description,image
+1,iPhone 14,Mobile,Apple smartphone,https://via.placeholder.com/150
+2,Samsung S23,Mobile,Android phone,https://via.placeholder.com/150
+3,MacBook Air,Laptop,Apple laptop,https://via.placeholder.com/150

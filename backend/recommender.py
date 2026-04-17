@@ -7,7 +7,10 @@ from sklearn.metrics.pairwise import cosine_similarity
 
 
 class Recommender:
-    def __init__(self, data_path="backend/data/products.csv"):
+    def __init__(self, data_path=None):
+        if data_path is None:
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            data_path = os.path.join(script_dir, "data", "products.csv")
         self.data_path = data_path
         self.df = None
         self.vectorizer = None
@@ -86,3 +89,9 @@ class Recommender:
         if os.path.exists(path):
             with open(path, "rb") as f:
                 self.vectorizer = pickle.load(f)
+
+                
+                
+                return self.df.iloc[product_indices][
+    ["id", "name", "category", "description", "image"]
+].to_dict(orient="records")
